@@ -1,0 +1,10 @@
+build/
+build-*/
+twister-out*/
+*.o
+*.elf
+*.bin
+*.hex
+__pycache__/
+*.pyc
+.DS_Store
