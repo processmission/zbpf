@@ -1,0 +1,27 @@
+Alan-Jowett/bpf_conformance
+=============================
+
+Upstream repository: https://github.com/Alan-Jowett/bpf_conformance
+Upstream commit SHA: 698e379525f44cf422bc1dbd43efe8495a76ab87
+Included files:
+  - LICENSE
+  - tests/*.data (313 positive RFC 9669 ISA conformance test files)
+  - negative/*.data (60 negative / parser meta-test files)
+
+License and Copyright Attribution
+---------------------------------
+The upstream repository and included test files are distributed under dual
+MIT and Apache-2.0 licensing as recorded in LICENSE and individual file headers:
+
+- MIT License:
+  Copyright (c) 2022 Alan Jowett
+  Copyright (c) Microsoft Corporation
+  Copyright (c) Dave Thaler
+  SPDX-License-Identifier: MIT
+
+- Apache License, Version 2.0:
+  Copyright (c) Big Switch Networks, Inc
+  SPDX-License-Identifier: Apache-2.0
+
+All copied .data test files and LICENSE are preserved unmodified from the
+upstream commit listed above.
