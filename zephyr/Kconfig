@@ -107,6 +107,13 @@ config ZBPF_MAX_HELPERS
 	help
 	  Upper bound on helper IDs (1..ZBPF_MAX_HELPERS-1) in the helper table.
 
+config ZBPF_SHELL
+	bool "zbpf shell commands"
+	depends on SHELL
+	default y if SHELL
+	help
+	  Register the `zbpf` command tree in the Zephyr shell.
+
 module = ZBPF
 module-str = zbpf
 source "subsys/logging/Kconfig.template.log_config"

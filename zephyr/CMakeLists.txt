@@ -21,4 +21,8 @@ if(CONFIG_ZBPF)
     ${CMAKE_CURRENT_LIST_DIR}/../src/hooks/zbpf_hook.c
   )
 
+  zephyr_library_sources_ifdef(
+    CONFIG_ZBPF_SHELL
+    ${CMAKE_CURRENT_LIST_DIR}/../src/shell/zbpf_shell.c
+  )
 endif()
