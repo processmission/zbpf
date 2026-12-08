@@ -1,0 +1,16 @@
+sample:
+  name: zbpf shell demo
+  description: Interactive Zephyr shell demo running clang-compiled eBPF programs
+common:
+  harness: console
+  harness_config:
+    type: one_line
+    regex:
+      - "zbpf shell_demo ready"
+tests:
+  sample.zbpf.shell_demo:
+    platform_allow:
+      - qemu_cortex_a53
+      - qemu_riscv64/qemu_virt_riscv64
+      - native_sim
+      - native_sim/native/64
