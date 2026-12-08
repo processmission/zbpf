@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Process Mission
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "zbpf benchmark application"
+
+source "Kconfig.zephyr"
+
+menu "zbpf benchmark options"
+
+config ZBPF_BENCH_AUTORUN
+	bool "Run all benchmarks automatically at boot"
+	default y
+
+config ZBPF_BENCH_WARMUP_ITERS
+	int "Warmup iterations per benchmark"
+	default 64
+	range 1 10000
+
+config ZBPF_BENCH_ITERATIONS
+	int "Measured iterations per benchmark"
+	default 5000
+	range 10 1000000
+
+config ZBPF_BENCH_SHELL
+	bool "Register zbpf_bench shell commands"
+	depends on SHELL
+	default y if SHELL
+
+config ZBPF_BENCH_NATIVE_SIM_HOST_TIMING
+	bool "Use the host monotonic clock for the native_sim timing API"
+	depends on BOARD_NATIVE_SIM && TIMING_FUNCTIONS
+	default y
+	select BOARD_HAS_TIMING_FUNCTIONS
+
+config ZBPF_BENCH_EXIT_ON_DONE
+	bool "Exit the native_sim process after the automatic run"
+	depends on ARCH_POSIX && ZBPF_BENCH_AUTORUN
+	default n
+
+endmenu
