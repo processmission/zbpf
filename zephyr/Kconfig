@@ -1,0 +1,114 @@
+# Copyright (c) 2026 Process Mission
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig ZBPF
+	bool "zbpf eBPF runtime subsystem"
+	help
+	  Enable the clean-room RFC 9669 eBPF virtual machine, lightweight
+	  static verifier, maps, hooks, and optional shell integration.
+
+if ZBPF
+
+config ZBPF_MAX_PROGS
+	int "Maximum number of loaded zbpf programs"
+	default 8
+	range 1 64
+	help
+	  Static capacity of the zbpf program registry.
+
+config ZBPF_MAX_INSNS
+	int "Maximum number of instructions per zbpf program"
+	default 256
+	range 16 65536
+	help
+	  Upper bound on 64-bit instruction slots per loaded program.
+
+choice ZBPF_ALLOC_MODE
+	prompt "zbpf memory allocation mode"
+	default ZBPF_ALLOC_STATIC
+	help
+	  Select compile-time static pools or a dedicated private k_heap.
+
+config ZBPF_ALLOC_STATIC
+	bool "Static compile-time pools"
+	help
+	  Use fixed static arrays and a static k_mem_slab for local call frames.
+
+config ZBPF_ALLOC_DYNAMIC
+	bool "Dynamic private k_heap"
+	help
+	  Allocate exact-sized instruction buffers, map arrays, transient
+	  verifier scratch state, and active call frames from a private k_heap.
+
+endchoice
+
+config ZBPF_HEAP_SIZE
+	int "Dedicated zbpf heap size in bytes"
+	depends on ZBPF_ALLOC_DYNAMIC
+	default 32768
+	range 4096 16777216
+	help
+	  Capacity of the K_HEAP_DEFINE pool backing dynamic zbpf allocations.
+
+config ZBPF_MAX_CALL_DEPTH
+	int "Maximum BPF-to-BPF local call depth"
+	default 8
+	range 1 8
+	help
+	  Maximum nested local frames per invocation (including depth 0).
+
+config ZBPF_STATIC_FRAME_SLOTS
+	int "Static 512-byte call-frame slab block count"
+	depends on ZBPF_ALLOC_STATIC
+	default ZBPF_MAX_CALL_DEPTH
+	range ZBPF_MAX_CALL_DEPTH 64
+	help
+	  Total 512-byte frame blocks shared across concurrent runs and nested calls.
+
+config ZBPF_VERIFIER_MAX_STEPS
+	int "Maximum verifier abstract-interpretation steps"
+	default 16384
+	range 256 1048576
+	help
+	  Hard bound on verifier instruction visits across loops and local calls.
+
+config ZBPF_ALLOW_CTX_RW
+	bool "Allow writable context buffers via ZBPF_LOAD_F_CTX_RW"
+	default n
+	help
+	  Permit loading programs with ZBPF_LOAD_F_CTX_RW (rejected by hooks).
+
+config ZBPF_DEFAULT_INSN_BUDGET
+	int "Default runtime instruction execution budget"
+	default 4096
+	range 16 1000000
+	help
+	  Maximum instructions executed per program invocation when the
+	  caller leaves run_ctx.insn_budget as 0.
+
+config ZBPF_MAX_MAPS
+	int "Maximum number of zbpf array maps"
+	default 8
+	range 1 32
+	help
+	  Static capacity of the zbpf map registry.
+
+config ZBPF_MAP_MAX_ENTRIES
+	int "Maximum number of entries per zbpf array map"
+	default 64
+	range 4 1024
+	help
+	  Upper bound on elements in a single zbpf array map.
+
+config ZBPF_MAX_HELPERS
+	int "Maximum number of registered zbpf helper slots"
+	default 32
+	range 8 128
+	help
+	  Upper bound on helper IDs (1..ZBPF_MAX_HELPERS-1) in the helper table.
+
+module = ZBPF
+module-str = zbpf
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # ZBPF
